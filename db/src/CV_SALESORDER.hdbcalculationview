@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="CV_SALESORDER" applyPrivilegeType="NONE" dataCategory="CUBE" schemaVersion="3.0" hierarchyGeneration="SQL" outputViewType="Aggregation" cacheInvalidationPeriod="NONE" enforceSqlExecution="true" application="BAS">
+<descriptions defaultDescription="CV_SALESORDER"/>
+<localVariables/>
+<variableMappings/>
+<dataSources>
+  <DataSource id="TESTXSUAA_DB_SALESORDER">
+    <resourceUri>TESTXSUAA_DB_SALESORDER</resourceUri>
+  </DataSource>
+  <DataSource id="TESTXSUAA_DB_SALESORDERITEM">
+    <resourceUri>TESTXSUAA_DB_SALESORDERITEM</resourceUri>
+  </DataSource>
+</dataSources>
+<snapshotProcedures/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_1" cardinality="CN_N" joinType="inner">
+    <viewAttributes>
+      <viewAttribute id="ID"/>
+      <viewAttribute id="CREATEDAT" aggregationType="min"/>
+      <viewAttribute id="CREATEDBY"/>
+      <viewAttribute id="ORDERNO"/>
+      <viewAttribute id="SALESDATE"/>
+      <viewAttribute id="LOCATION"/>
+      <viewAttribute id="ORDERNOITEM"/>
+      <viewAttribute id="ITEMNAME"/>
+      <viewAttribute hidden="true" id="JOIN$ID$SO_ID"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="CC_1" datatype="INTEGER" expressionLanguage="SQL">
+        <formula>1</formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="TESTXSUAA_DB_SALESORDER">
+      <mapping xsi:type="Calculation:AttributeMapping" target="ID" source="ID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="CREATEDAT" source="CREATEDAT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="CREATEDBY" source="CREATEDBY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ORDERNO" source="ORDERNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="SALESDATE" source="SALESDATE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="LOCATION" source="LOCATION"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$ID$SO_ID" source="ID"/>
+    </input>
+    <input node="TESTXSUAA_DB_SALESORDERITEM">
+      <mapping xsi:type="Calculation:AttributeMapping" target="ORDERNOITEM" source="ORDERNOITEM"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ITEMNAME" source="ITEMNAME"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$ID$SO_ID" source="SO_ID"/>
+    </input>
+    <joinAttribute name="JOIN$ID$SO_ID"/>
+  </calculationView>
+</calculationViews>
+
+<logicalModel id="Join_1">
+  <attributes>
+    <attribute id="ID" order="1" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="ID"/>
+      <keyMapping columnObjectName="Join_1" columnName="ID"/>
+    </attribute>
+    <attribute id="CREATEDBY" order="3" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="CREATEDBY"/>
+      <keyMapping columnObjectName="Join_1" columnName="CREATEDBY"/>
+    </attribute>
+    <attribute id="ORDERNO" order="4" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="ORDERNO"/>
+      <keyMapping columnObjectName="Join_1" columnName="ORDERNO"/>
+    </attribute>
+    <attribute id="SALESDATE" order="5" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="SALESDATE"/>
+      <keyMapping columnObjectName="Join_1" columnName="SALESDATE"/>
+    </attribute>
+    <attribute id="LOCATION" order="6" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="LOCATION"/>
+      <keyMapping columnObjectName="Join_1" columnName="LOCATION"/>
+    </attribute>
+    <attribute id="ORDERNOITEM" order="7" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="ORDERNOITEM"/>
+      <keyMapping columnObjectName="Join_1" columnName="ORDERNOITEM"/>
+    </attribute>
+    <attribute id="ITEMNAME" order="8" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="ITEMNAME"/>
+      <keyMapping columnObjectName="Join_1" columnName="ITEMNAME"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures>
+    <measure id="CREATEDAT" order="2" aggregationType="min" measureType="simple">
+      <descriptions defaultDescription="CREATEDAT"/>
+      <measureMapping columnObjectName="Join_1" columnName="CREATEDAT"/>
+      <exceptionAggregationMetadata/>
+    </measure>
+    <measure id="CC_1" order="9" aggregationType="sum" measureType="simple">
+      <descriptions defaultDescription="CC_1"/>
+      <measureMapping columnObjectName="Join_1" columnName="CC_1"/>
+      <exceptionAggregationMetadata/>
+    </measure>
+  </baseMeasures>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+  <localDimensions/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+    
+  
+    <shape expanded="true" modelObjectName="Join_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="9" y="188"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="TESTXSUAA_DB_SALESORDER" modelObjectNameSpace="Join_1" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="20" y="30"/>
+      <rectangleSize width="250.697265625"/>
+    </shape>
+    <shape modelObjectName="TESTXSUAA_DB_SALESORDERITEM" modelObjectNameSpace="Join_1" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="320" y="30"/>
+      <rectangleSize width="279.361328125"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

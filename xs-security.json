@@ -1,0 +1,21 @@
+{
+  "xsappname": "testxsuaa",
+  "tenant-mode": "dedicated",
+  "description": "Security profile of called application",
+  "scopes": [
+      {
+      "name": "$XSAPPNAME.SalesOrderView",
+      "description": "Read access to Sales Orders"
+    }
+  ],
+  "role-templates": [
+      {
+      "name": "SalesOrderView",
+      "description": "Role to view Sales Orders",
+      "scope-references": [
+        "$XSAPPNAME.SalesOrderView"
+      ]
+    }
+  ],
+  "attributes": []
+}
